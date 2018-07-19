@@ -7,3 +7,14 @@
     brew cask install minikube
 - Install virtualbox
     brew cask install virtualbox
+
+## Quick start
+- minukube start
+- kubectl get nodes
+
+## Kops
+- kops is a framework ( a replacement for kubectl ) to create clusteres on cloud like AWS
+
+## Elastic Kubernetes service ( EKS )
+- Architecture has two planes, control and worker planes
+- control plane is not visible to user
