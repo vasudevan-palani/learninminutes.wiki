@@ -8,9 +8,8 @@
 - Install virtualbox
     - brew cask install virtualbox
 
-## Quick start
-- minukube start
-- kubectl get nodes
+## Important points
+- kubectl is a command line utility to talk to k8s api server which runs on master
 
 ## Kops
 - kops is a framework ( a replacement for kubectl ) to create clusteres on cloud like AWS
@@ -18,3 +17,7 @@
 ## Elastic Kubernetes service ( EKS )
 - Architecture has two planes, control and worker planes
 - control plane is not visible to user
+
+## Quick start
+- minukube start
+- kubectl get nodes
