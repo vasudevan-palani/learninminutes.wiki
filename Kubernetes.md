@@ -2,11 +2,11 @@
 ## Installation
 
 - Install kubectl
-    brew install kubectl
+    - brew install kubectl
 - Install minikube
-    brew cask install minikube
+    - brew cask install minikube
 - Install virtualbox
-    brew cask install virtualbox
+    - brew cask install virtualbox
 
 ## Quick start
 - minukube start
