@@ -1,0 +1,3 @@
+## Important concepts
+
+### Life cycle
