@@ -1,8 +1,8 @@
-Identifier Rules
-	Any variable is valid unless it is below
-		○ doesnt start with a digit
-		○ doesnt start with a special character ( except _ and $ )
-	Normally by convention, Class would be a noun and Interface would be a Adjective
+## Identifier Rules
+	- Any variable is valid unless it is below
+	 - doesnt start with a digit
+	 - doesnt start with a special character ( except _ and $ )
+	- Normally by convention, Class would be a noun and Interface would be a Adjective
 	Eg : Person as a Class, Runnable as an Interface
 	A class name can itself be a variable, however a primitive type cannot
 	Example :
