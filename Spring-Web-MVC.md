@@ -101,7 +101,7 @@ public class UserController {
 - RequestMapping can be mapped with variety of patterns Eg: path, query params, headers, consumes ( content type ), http method etc..
 - The java libraries normally required for development is servlet-api, jtl and spring-webmvc
 - @ModelAttribute is a means of getting postdata to the controller as object.
-   - A form with commandName which equals to name of a model attribute is required as shown below
+- A form with commandName which equals to name of a model attribute is required as shown below
 
 ```html
 <form:form commandName="user" name="createuserform" method="POST"
@@ -129,7 +129,7 @@ public class UserController {
 </form:form>
 ```
 
-  - The controller also should have a method marked for that named model attribute
+- The controller also should have a method marked for that named model attribute
 ```java
 	
 	@ModelAttribute(value="user")
@@ -138,7 +138,7 @@ public class UserController {
 	}
 ```
 
-  - The object can be retrieved directly on the controller as shown below
+- The object can be retrieved directly on the controller as shown below
 ```java
 	@RequestMapping(value="/add",method= RequestMethod.POST,consumes = {"application/x-www-form-urlencoded" })
 	public String add(@ModelAttribute("user") User user){
@@ -148,7 +148,7 @@ public class UserController {
 	}
 ```
 
-  - Complex types like date will require @DateFormat annotation mapping
+- Complex types like date will require @DateFormat annotation mapping
 ```java
 package com.experiment;
 
