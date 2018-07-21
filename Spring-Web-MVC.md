@@ -95,3 +95,93 @@ public class UserController {
 }
 
 ```
+
+- RequestMapping annotation is the heart of spring web mvc
+- Methods marked with RequestMapping could have a variety of parameters, Eg; it could accept HttpServletRequest to receive the request object. It could return a Model or ModelAndView
+- RequestMapping can be mapped with variety of patterns Eg: path, query params, headers, consumes ( content type ), http method etc..
+- The java libraries normally required for development is servlet-api, jtl and spring-webmvc
+- @ModelAttribute is a means of getting postdata to the controller as object.
+   - A form with commandName which equals to name of a model attribute is required as shown below
+
+```html
+<form:form commandName="user" name="createuserform" method="POST"
+		action="${pageContext.request.contextPath}/users/add.do">
+	<table class="border" cellpadding="10">
+		<tr>
+			<td class="td"><b>FirstName:</b></td>
+			<td class="td"><form:input path="firstName" /><font
+				style="color: #C11B17;"><form:errors path="firstName"/></font></td>
+		</tr>
+		<tr>
+			<td class="td"><b>LastName:</b></td>
+			<td class="td"><form:input path="lastName" /><font
+				style="color: #C11B17;"><form:errors path="lastName"/></font></td>
+		</tr>
+		<tr>
+			<td class="td"><b>Date of Birth:</b></td>
+			<td class="td"><form:input path="dob" /><font
+				style="color: #C11B17;"><form:errors path="dob"/></font></td>
+		</tr>
+		<tr>
+			<td class="td" colspan="2"><input type="submit" value="Save" /></td>
+		</tr>
+	</table>
+</form:form>
+```
+
+  - The controller also should have a method marked for that named model attribute
+```java
+	
+	@ModelAttribute(value="user")
+	public User getuser() {
+		return new User();
+	}
+```
+
+  - The object can be retrieved directly on the controller as shown below
+```java
+	@RequestMapping(value="/add",method= RequestMethod.POST,consumes = {"application/x-www-form-urlencoded" })
+	public String add(@ModelAttribute("user") User user){
+		users.add(user);
+		System.out.println(user.getDob());
+		return "redirect:/users.do";
+	}
+```
+
+  - Complex types like date will require @DateFormat annotation mapping
+```java
+package com.experiment;
+
+import java.util.Date;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
+public class User {
+
+	public String firstName;
+	public String lastName;
+	
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	public Date dob;
+	
+	public String getFirstName() {
+		return firstName;
+	}
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+	public String getLastName() {
+		return lastName;
+	}
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+	public Date getDob() {
+		return dob;
+	}
+	public void setDob(Date dob) {
+		this.dob = dob;
+	}
+}
+
+```
