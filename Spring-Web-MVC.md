@@ -23,7 +23,7 @@ Spring Web MVC is a module within spring which deals with developing web applica
 		<url-pattern>*.do</url-pattern>
 	</servlet-mapping>
 ```
-
+- Controllers can be created by implementing interfaces Spring web mvc provides, Eg : Controller. However, this requires handlerMapping to map URL's to Controllers in bean xml.
 - Easy for development using Annotation driven pattern
 
 ```xml
