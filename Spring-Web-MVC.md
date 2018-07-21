@@ -23,3 +23,75 @@ Spring Web MVC is a module within spring which deals with developing web applica
 		<url-pattern>*.do</url-pattern>
 	</servlet-mapping>
 ```
+
+- Easy for development using Annotation driven pattern
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:mvc="http://www.springframework.org/schema/mvc"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.2.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+
+	<mvc:annotation-driven></mvc:annotation-driven>
+	
+	<context:component-scan base-package="com.experiment"></context:component-scan>
+	
+	<bean id="users" class="java.util.ArrayList" scope="singleton"></bean>
+	
+	<bean id = "viewresolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver" p:prefix="/WEB-INF/jsp/" p:suffix=".jsp">
+	</bean>
+
+</beans>
+```
+
+- View resolvers which map the outcome from controller to actual jsp files ( InternalResourceViewResolver in above example )
+- Controllers handle the mapping of urls
+```java
+
+package com.experiment;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.servlet.ModelAndView;
+
+@Controller()
+@RequestMapping(value="/users")
+public class UserController {
+
+	@Autowired
+	public ArrayList<User> users;
+	
+	@RequestMapping(method = {RequestMethod.GET})
+	public ModelAndView getUsers(){
+		Map<String,Object> map  = new HashMap<String,Object>();
+		map.put("users", users);
+		return new ModelAndView("userlist",map);
+	}
+	
+	@ModelAttribute(value="user")
+	public User getuser() {
+		return new User();
+	}
+	
+	@RequestMapping(value="/add",method= RequestMethod.POST,consumes = {"application/x-www-form-urlencoded" })
+	public String add(@ModelAttribute("user") User user){
+		users.add(user);
+		System.out.println(user.getDob());
+		return "redirect:/users.do";
+	}
+}
+
+```
