@@ -5,7 +5,6 @@ Spring Web MVC is a module within spring which deals with developing web applica
 ## Basics
 - Front Controller pattern using Dispatcher Servlet
 
-`
 <!-- The front controller of this Spring Web application, responsible for handling all application requests -->
 	<servlet>
 		<servlet-name>springDispatcherServlet</servlet-name>
@@ -22,4 +21,3 @@ Spring Web MVC is a module within spring which deals with developing web applica
 		<servlet-name>springDispatcherServlet</servlet-name>
 		<url-pattern>*.do</url-pattern>
 	</servlet-mapping>
-`
