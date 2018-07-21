@@ -100,6 +100,13 @@ public class UserController {
 - Methods marked with RequestMapping could have a variety of parameters, Eg; it could accept HttpServletRequest to receive the request object. It could return a Model or ModelAndView
 - RequestMapping can be mapped with variety of patterns Eg: path, query params, headers, consumes ( content type ), http method etc..
 - The java libraries normally required for development is servlet-api, jtl and spring-webmvc
+- Below JSTL libraries are loaded too.
+```java
+<%@page import="java.util.ArrayList"%>
+<%@page import="com.experiment.User"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
+```
 - @ModelAttribute is a means of getting postdata to the controller as object.
 - A form with commandName which equals to name of a model attribute is required as shown below
 
